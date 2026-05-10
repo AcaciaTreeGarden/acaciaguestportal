@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Acacia Tree Garden | Guest Portal</title>
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #f4f7f2;
+            --accent: #d4a373;
+            --text: #333;
+            --white: #ffffff;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            margin: 0; background-color: var(--secondary); color: var(--text); 
+            line-height: 1.4; display: flex; flex-direction: column; min-height: 100vh;
+        }
+        
+        header { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('8026.jpg');
+            background-size: cover; background-position: center;
+            color: white; padding: 1.5rem 1rem; text-align: center;
+        }
+
+        .logo { width: 80px; height: auto; margin-bottom: 8px; filter: drop-shadow(0px 0px 8px rgba(255,255,255,0.4)); }
+        header h1 { margin: 0; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; }
+        header p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.9; }
+
+        .container { max-width: 1000px; margin: -15px auto 30px; padding: 0 10px; flex: 1; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .card { 
+            background: var(--white); border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08); text-align: center; padding-bottom: 12px;
+        }
+        .card img { width: 100%; height: 100px; object-fit: cover; }
+        .card h3 { color: var(--primary); margin: 10px 0 2px; font-size: 0.9rem; }
+        .card p { color: #777; font-size: 0.75rem; margin: 0; }
+
+        /* Detail View */
+        #detail-page { display: none; background: var(--white); padding: 18px; border-radius: 12px; min-height: 60vh; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-controls { display: flex; gap: 8px; margin-bottom: 20px; position: sticky; top: 0; background: white; padding: 5px 0; z-index: 10; border-bottom: 1px solid #f0f0f0; }
+        .home-btn { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; flex: 0 0 45px; font-size: 1.2rem; cursor: pointer; }
+        .book-btn { background: #e67e22; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 6px rgba(230, 126, 34, 0.2); }
+
+        /* Typography & Content */
+        h2 { font-size: 1.4rem; color: var(--primary); margin: 0 0 10px 0; }
+        .category-title { color: var(--primary); font-weight: bold; font-size: 1.05rem; margin: 20px 0 10px; border-bottom: 2px solid var(--accent); padding-bottom: 3px; }
+        .price-item { border-bottom: 1px solid #f2f2f2; padding: 12px 0; }
+        .price-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 0.95rem; }
+        .price-desc { font-size: 0.85rem; color: #666; margin-top: 5px; display: block; line-height: 1.4; }
+        .pdf-container { width: 100%; height: 75vh; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+
+        /* Footer */
+        footer { background-color: var(--primary); color: white; padding: 25px 15px; text-align: center; font-size: 0.85rem; margin-top: auto; }
+        .footer-links { margin-bottom: 15px; display: flex; justify-content: center; gap: 15px; }
+        .footer-links a { color: white; text-decoration: none; border: 1px solid rgba(255,255,255,0.4); padding: 8px 15px; border-radius: 6px; font-weight: 500; }
+
+        /* Modal */
+        #booking-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 15% auto; padding: 20px; border-radius: 20px; width: 85%; max-height: 85vh; overflow-y: auto; }
+        form label { display: block; margin: 12px 0 5px; font-weight: bold; font-size: 0.85rem; }
+        form input, form select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
+        .submit-whatsapp { background: #25D366; color: white; border: none; width: 100%; padding: 15px; margin-top: 20px; border-radius: 10px; font-weight: bold; font-size: 1.1rem; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Logo1.jpg" class="logo" alt="Acacia Logo">
+    <h1>Acacia Tree Garden</h1>
+    <p>Premium Guest Portal</p>
+</header>
+
+<div class="container">
+    <div id="main-grid" class="grid">
+        <div class="card" onclick="showDetail('breakfast')">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=400">
+            <h3>Breakfast</h3>
+            <p>Start Your Day</p>
+        </div>
+        <div class="card" onclick="showDetail('menu')">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400">
+            <h3>Full Menu</h3>
+            <p>Lunch & Dinner</p>
+        </div>
+        <div class="card" onclick="showDetail('services')">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400">
+            <h3>Massage & Spa</h3>
+            <p>Signature Wellness</p>
+        </div>
+        <div class="card" onclick="showDetail('rentals')">
+            <img src="8025.jpg">
+            <h3>Motorbikes</h3>
+            <p>Explore Palawan</p>
+        </div>
+        <div class="card" onclick="showDetail('tours')">
+            <img src="8026.jpg">
+            <h3>Hotel Tours</h3>
+            <p>PPC Adventures</p>
+        </div>
+    </div>
+
+    <div id="detail-page">
+        <div class="nav-controls">
+            <button class="home-btn" onclick="goBack()">🏠</button>
+            <button id="dynamic-book-btn" class="book-btn" onclick="openBooking()">Book Now</button>
+        </div>
+        <div id="detail-content"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="tel:+639178943003">📞 Call Us</a>
+        <a href="https://maps.google.com/?q=Acacia+Tree+Garden+Puerto+Princesa" target="_blank">📍 Location</a>
+    </div>
+    <div style="margin-bottom:10px;">Acacia Tree Garden Hotel, Puerto Princesa City</div>
+    <div style="opacity: 0.6; font-size: 0.75rem;">© 2026 Acacia Tree Garden. All Rights Reserved.</div>
+</footer>
+
+<div id="booking-modal">
+    <div class="modal-content">
+        <span style="float:right; font-size:28px; cursor:pointer;" onclick="closeBooking()">×</span>
+        <h3 id="modal-title" style="margin-top:0; color:var(--primary)">Service Request</h3>
+        <form id="booking-form">
+            <label>Full Name</label><input type="text" id="guest-name" placeholder="Enter name" required>
+            <label>Room Number</label><input type="text" id="room-num" placeholder="e.g. 101" required>
+            <label>Select Service</label><select id="service-type"></select>
+            <div id="date-section"><label>Preferred Date</label><input type="date" id="service-date"></div>
+            <div id="rental-dates" class="hidden">
+                <label>Start Date</label><input type="date" id="start-date">
+                <label>End Date</label><input type="date" id="end-date">
+            </div>
+            <label>Total Pax / Qty</label><input type="number" id="total-pax" value="1" min="1">
+            <button type="button" class="submit-whatsapp" onclick="sendToWhatsApp()">Send via WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentCategory = '';
+    const data = {
+        breakfast: {
+            title: "Breakfast Menu", bookText: "Order Breakfast",
+            services: ["Filipino Tapsilog", "Pork Tocilog", "Bangusilog", "Continental Plate", "American Breakfast", "Pancake Stack"],
+            html: `
+                <div class="category-title">Filipino Favorites (₱250)</div>
+                <div class="price-item"><div class="price-header"><span>Tapsilog</span><strong>₱250</strong></div><span class="price-desc">Traditional cured beef, garlic fried rice, and farm-fresh egg.</span></div>
+                <div class="price-item"><div class="price-header"><span>Tocilog</span><strong>₱220</strong></div><span class="price-desc">Sweet cured pork, served with garlic rice and egg.</span></div>
+                <div class="price-item"><div class="price-header"><span>Bangusilog</span><strong>₱260</strong></div><span class="price-desc">Fried marinated milkfish with garlic rice and egg.</span></div>
+                
+                <div class="category-title">Western Options</div>
+                <div class="price-item"><div class="price-header"><span>American Breakfast</span><strong>₱280</strong></div><span class="price-desc">Bacon or Sausage, two eggs, toast, and butter.</span></div>
+                <div class="price-item"><div class="price-header"><span>Continental Plate</span><strong>₱180</strong></div><span class="price-desc">Assorted fresh fruits, bread basket with jam/butter.</span></div>
+                <div class="price-item"><div class="price-header"><span>Pancake Stack</span><strong>₱210</strong></div><span class="price-desc">Three fluffy pancakes served with syrup and butter.</span></div>
+            `
+        },
+        menu: {
+            title: "Lunch & Dinner", bookText: "Order Food",
+            services: ["Main Course", "Pasta & Noodles", "Sandwiches", "Appetizers", "Drinks"],
+            html: `<div class="pdf-container"><iframe src="ACACIA MENU PDF FILE-compressed.pdf" width="100%" height="100%" style="border:none;"></iframe></div>`
+        },
+        services: {
+            title: "Acacia Spa & Wellness", bookText: "Book Massage",
+            services: ["Hawaiian Lomi Lomi", "Thai Massage", "Shiatsu", "Swedish", "Combination", "Ventusa", "Hot Stone"],
+            html: `
+                <div class="category-title">Signature Therapies</div>
+                <div class="price-item"><div class="price-header"><span>Hawaiian Lomi Lomi</span><strong>₱700</strong></div><span class="price-desc">Long, fluid strokes that mimic ocean waves to deeply relax the nervous system.</span></div>
+                <div class="price-item"><div class="price-header"><span>Traditional Thai</span><strong>₱800</strong></div><span class="price-desc">Active stretching and deep point pressure to improve flexibility and energy flow.</span></div>
+                <div class="price-item"><div class="price-header"><span>Japanese Shiatsu</span><strong>₱800</strong></div><span class="price-desc">Rhythmic finger pressure on meridians to release deep-seated muscle tension.</span></div>
+                <div class="price-item"><div class="price-header"><span>Swedish Massage</span><strong>₱800</strong></div><span class="price-desc">Classic relaxation using oil to improve circulation and soothe the body.</span></div>
+                <div class="price-item"><div class="price-header"><span>Acacia Combination</span><strong>₱900</strong></div><span class="price-desc">Our signature blend of Thai stretching and Swedish relaxation.</span></div>
+
+                <div class="category-title">Therapeutic Specialists</div>
+                <div class="price-item"><div class="price-header"><span>Ventusa (Cupping)</span><strong>₱1,200</strong></div><span class="price-desc">Uses suction to draw out "lamig" (trapped air) and toxins from muscle tissue.</span></div>
+                <div class="price-item"><div class="price-header"><span>Hot Volcanic Stone</span><strong>₱1,500</strong></div><span class="price-desc">Heated stones placed on key points to melt away stress and improve sleep.</span></div>
+            `
+        },
+        rentals: {
+            title: "Motorbike Rentals", bookText: "Reserve Bike",
+            services: ["Automatic Scooter (P600)", "Semi-Automatic (P500)"],
+            html: `<div class="price-item"><div class="price-header"><span>Automatic Scooter</span><strong>₱600/day</strong></div><span class="price-desc">Easy ride for city exploring.</span></div>`
+        },
+        tours: {
+            title: "PPC Tours", bookText: "Reserve Tour",
+            services: ["Underground River", "Honda Bay", "Firefly Watching"],
+            html: `<div class="price-item"><h3>🛶 Underground River</h3><p>New 7 Wonders of Nature tour. Full day with lunch.</p></div>`
+        }
+    };
+
+    function showDetail(cat) {
+        currentCategory = cat;
+        const item = data[cat];
+        document.getElementById('main-grid').classList.add('hidden');
+        document.getElementById('detail-page').style.display = 'block';
+        document.getElementById('dynamic-book-btn').innerText = item.bookText;
+        document.getElementById('detail-content').innerHTML = `<h2>${item.title}</h2>${item.html}`;
+        window.scrollTo(0,0);
+    }
+
+    function openBooking() {
+        const item = data[currentCategory];
+        document.getElementById('modal-title').innerText = item.bookText;
+        document.getElementById('service-type').innerHTML = item.services.map(s => `<option value="${s}">${s}</option>`).join('');
+        const isRent = currentCategory === 'rentals';
+        document.getElementById('date-section').classList.toggle('hidden', isRent);
+        document.getElementById('rental-dates').classList.toggle('hidden', !isRent);
+        document.getElementById('booking-modal').style.display = 'block';
+    }
+
+    function closeBooking() { document.getElementById('booking-modal').style.display = 'none'; }
+
+    function sendToWhatsApp() {
+        const name = document.getElementById('guest-name').value;
+        const room = document.getElementById('room-num').value;
+        const service = document.getElementById('service-type').value;
+        const pax = document.getElementById('total-pax').value;
+        if(!name || !room) { alert("Please enter Name and Room #"); return; }
+        const dateStr = currentCategory === 'rentals' ? `Rent: ${document.getElementById('start-date').value}` : `Date: ${document.getElementById('service-date').value}`;
+        
+        const msg = `*ACACIA PORTAL BOOKING*%0A*Category:* ${currentCategory.toUpperCase()}%0A*Guest:* ${name}%0A*Room:* ${room}%0A*Selection:* ${service}%0A*${dateStr}*%0A*Pax:* ${pax}`;
+        window.open(`https://wa.me/639178943003?text=${msg}`, '_blank');
+    }
+
+    function goBack() {
+        document.getElementById('main-grid').classList.remove('hidden');
+        document.getElementById('detail-page').style.display = 'none';
+        window.scrollTo(0,0);
+    }
+</script>
+</body>
+</html>
