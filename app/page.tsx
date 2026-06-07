@@ -6,8 +6,18 @@ import {
   Wine, Beer, IceCream 
 } from 'lucide-react';
 
-// Added an optional 'image' property to the menu items
-const MENU_DATA = {
+// Explicit type definition to cleanly handle dual-pricing strings (e.g., "35 / 100")
+type MenuItem = {
+  name: string;
+  price: number | string;
+  desc: string;
+  image: string;
+};
+
+const MENU_DATA: Record<
+  'appetizers' | 'pasta_pizza' | 'bunwiches_salads' | 'main_courses' | 'drinks' | 'cocktails' | 'sides_desserts', 
+  MenuItem[]
+> = {
   appetizers: [
     { name: "Cheesy Beef Fries", price: 330, desc: "Crispy fries topped with seasoned beef, melted cheese, fresh cucumber, tomato, and white onion.", image: "" },
     { name: "Chicken Finger", price: 375, desc: "Crispy golden chicken tenders served with a side of seasoned fries and your choice of dipping sauce.", image: "" },
@@ -110,7 +120,6 @@ export default function AcaciaMenu() {
     sides_desserts: "Sides & Dessert"
   };
 
-  // Helper function to return fallback icons if an image isn't provided yet
   const getCategoryIcon = (category: keyof typeof MENU_DATA) => {
     switch (category) {
       case 'appetizers': return <Utensils className="w-6 h-6 text-emerald-800/40" />;
@@ -164,17 +173,17 @@ export default function AcaciaMenu() {
             </a>
           </div>
         </div>
-
-        {/* --- CATEGORY SELECTOR TABS --- */}
-        <div className="flex gap-2 mb-6 overflow-x-auto no-scrollbar py-2 bg-white/30 px-2 rounded-2xl border border-white/20">
+        
+{/* --- CATEGORY SELECTOR TABS --- */}
+        <div className="flex gap-2 mb-6 overflow-x-auto overflow-y-hidden pb-3 pt-2 bg-white/30 px-2 rounded-2xl border border-white/20 touch-pan-x snap-x custom-scrollbar">
           {(Object.keys(MENU_DATA) as Array<keyof typeof MENU_DATA>).map(category => (
             <button 
               key={category} 
               onClick={() => setSelectedCategory(category)} 
-              className={`shrink-0 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
+              className={`shrink-0 snap-center px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-150 ${
                 selectedCategory === category 
                 ? 'bg-emerald-900 text-white shadow-md' 
-                : 'bg-white/50 text-slate-600 hover:text-slate-900'
+                : 'bg-white/50 text-slate-600 hover:text-slate-900 active:bg-white/80'
               }`}
             >
               {categoryLabels[category]}
@@ -197,7 +206,8 @@ export default function AcaciaMenu() {
               </div>
 
               {/* DETAILS AND PRICE */}
-              <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-1">
+              {/* Fixed: Layout spacing allows cards to grow organically to contain full text */}
+              <div className="flex-1 min-w-0 flex flex-col gap-1.5 py-1">
                 <div>
                   <div className="flex justify-between items-start gap-2">
                     <h4 className="font-bold text-sm text-slate-800 truncate">{item.name}</h4>
@@ -205,7 +215,8 @@ export default function AcaciaMenu() {
                       ₱{item.price}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1 leading-normal line-clamp-2">{item.desc}</p>
+                  {/* Fixed: Removed line clamp, optimized line spacing */}
+                  <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
 
@@ -216,4 +227,4 @@ export default function AcaciaMenu() {
       </div>
     </div>
   );
-}
+} 
